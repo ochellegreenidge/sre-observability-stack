@@ -1,0 +1,11 @@
+grafana_http_port: 3000
+
+alloy_version: "latest"
+alloy_config_path: /etc/alloy/config.alloy
+
+prometheus_version: "2.51.2"
+prometheus_config_path: /etc/prometheus/prometheus.yml
+prometheus_port: 9090
+
+node_exporter_port: 9100
+process_exporter_port: 9256

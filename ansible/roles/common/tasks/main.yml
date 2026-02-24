@@ -1,0 +1,21 @@
+- name: Install base packages
+  ansible.builtin.apt:
+    update_cache: true
+    name:
+      - curl
+      - unzip
+      - ca-certificates
+      - gnupg
+      - apt-transport-https
+    state: present
+
+- name: Create Grafana provisioning directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - /etc/grafana/provisioning/datasources
+    - /etc/grafana/provisioning/dashboards
+    - /etc/grafana/provisioning/alerting
+    - /var/lib/grafana/dashboards

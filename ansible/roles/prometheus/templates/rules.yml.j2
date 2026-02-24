@@ -1,0 +1,22 @@
+groups:
+  - name: host.rules
+    rules:
+      - alert: HighCPU
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU detected on instance"
+          description: >
+            {% raw %}CPU > 80% for 5 minutes on {{ $labels.instance }}.{% endraw %}
+
+      - alert: LowMemoryAvailable
+        expr: (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 < 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low available memory on instance"
+          description: >
+            {% raw %}MemAvailable < 20% for 5 minutes on {{ $labels.instance }}.{% endraw %}

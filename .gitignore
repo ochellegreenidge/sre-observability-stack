@@ -1,0 +1,20 @@
+# Terraform
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+
+# Ansible
+*.retry
+
+# SSH Keys
+*.pem
+
+# Python / virtualenv
+.venv/
+*.pyc
+__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db

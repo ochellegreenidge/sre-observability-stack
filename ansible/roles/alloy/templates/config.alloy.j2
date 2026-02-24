@@ -1,0 +1,18 @@
+prometheus.exporter.unix "node" {}
+
+prometheus.exporter.process "processes" {}
+
+prometheus.scrape "local_exporters" {
+  targets = [
+    {"__address__" = "127.0.0.1:9100"},
+    {"__address__" = "127.0.0.1:9256"},
+  ]
+
+  forward_to = [prometheus.remote_write.local.receiver]
+}
+
+prometheus.remote_write "local" {
+  endpoint {
+    url = "http://127.0.0.1:9090/api/v1/write"
+  }
+}
